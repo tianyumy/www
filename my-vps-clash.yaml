@@ -1,0 +1,29 @@
+mixed-port: 7890
+allow-lan: false
+mode: global
+log-level: info
+
+proxies:
+  - name: My-VPS
+    type: vless
+    server: 45.63.127.237
+    port: 443
+    uuid: 37381217-5817-4557-ae6b-5c73d423aa0a
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.microsoft.com
+    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: OJVM9ub4p1yC-rCJWbO_GbxWErOMtGcOrvZKv9Y8DUk
+      short-id: 449d5de8e35f4fba
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - My-VPS
+
+rules:
+  - MATCH,PROXY
